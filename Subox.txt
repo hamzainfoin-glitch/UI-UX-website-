@@ -1,0 +1,728 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gooberdo | Premium Digital Store</title>
+    <style>
+        :root {
+            --ios-blue: #1a73e8;
+            --bg-dark: #000105;
+            --neon-green: #39ff14;
+            --danger-red: #ff3b30;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+            background-color: var(--bg-dark);
+            color: #fff;
+            overflow-x: hidden; 
+            scroll-behavior: smooth;
+        }
+
+        /* --- Fixed Navigation Bar --- */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 0.5px solid rgba(255, 255, 255, 0.1);
+            z-index: 10000;
+        }
+
+        .header-left { display: flex; align-items: center; gap: 20px; }
+
+        .logo {
+            font-size: 1.8rem; font-weight: 700; letter-spacing: -1px;
+            text-shadow: 0 0 20px rgba(26, 115, 232, 0.5);
+            margin: 0;
+        }
+
+        .search-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 8px 15px;
+            display: flex;
+            border: 0.5px solid rgba(255, 255, 255, 0.2);
+            width: 220px;
+        }
+
+        .search-box input {
+            background: none; border: none; color: white; outline: none; width: 100%; font-size: 14px;
+        }
+
+        .basket-trigger {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.6rem;
+            filter: drop-shadow(0 0 8px var(--neon-green));
+            transition: transform 0.2s;
+            user-select: none;
+            padding: 0 10px;
+        }
+        .basket-trigger:hover { transform: scale(1.1); }
+        .basket-badge {
+            position: absolute; top: -5px; right: 0;
+            background: var(--neon-green); color: black;
+            font-size: 0.7rem; font-weight: bold;
+            width: 20px; height: 20px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 12px var(--neon-green);
+        }
+
+        .header-nav { display: flex; gap: 20px; }
+        .header-nav a { 
+            color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 500; 
+            opacity: 0.8; transition: 0.3s;
+        }
+        .header-nav a:hover { opacity: 1; color: var(--ios-blue); }
+
+        /* --- Celestial Background --- */
+        .hero-view {
+            height: 100vh; position: relative; overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .space {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -3; background: radial-gradient(circle at 50% 100%, #0a1931 0%, #000105 100%);
+        }
+
+        .earth-anchor {
+            position: absolute; bottom: -35vh; left: 50%; transform: translateX(-50%);
+            width: 150vw; height: 150vw; max-width: 1300px; max-height: 1300px;
+            z-index: -1; pointer-events: none;
+        }
+
+        .earth-sphere {
+            width: 100%; height: 100%;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/2/22/Earth_Western_Hemisphere_transparent_background.png');
+            background-size: contain; background-repeat: no-repeat; background-position: center;
+            filter: brightness(1.1) drop-shadow(0 0 50px rgba(26, 115, 232, 0.5));
+            animation: slow-orbit-spin 240s linear infinite;
+        }
+
+        @keyframes slow-orbit-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        #stars { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; }
+        .star { position: absolute; background: #fff; border-radius: 50%; opacity: 0; animation: twinkle 5s infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0; } 50% { opacity: 0.4; } }
+
+        /* --- 3D Carousel --- */
+        .slider-wrap { perspective: 2500px; }
+        .carousel-3d {
+            position: relative; width: 180px; height: 260px;
+            transform-style: preserve-3d; animation: rotate-carousel 50s linear infinite;
+        }
+        @keyframes rotate-carousel { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+
+        .card {
+            position: absolute; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(30px);
+            border: 0.5px solid rgba(255, 255, 255, 0.2); border-radius: 28px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            backface-visibility: hidden; text-align: center; padding: 25px;
+        }
+
+        .btn-get {
+            background: #fff; color: #000; border: none; padding: 10px 20px;
+            border-radius: 20px; font-weight: 700; margin-top: 20px; cursor: pointer;
+        }
+
+        /* --- Isolated Parallax Showcase --- */
+        .showcase-section { background: #000; position: relative; z-index: 10; }
+        .product-slide {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden; border-bottom: 1px solid #111;
+        }
+        .slide-bg-text {
+            position: absolute; font-size: 20vw; font-weight: 900;
+            color: rgba(255,255,255,0.03); z-index: -1; white-space: nowrap;
+            text-transform: uppercase; pointer-events: none;
+        }
+        .presentation-card {
+            background: rgba(15, 15, 20, 0.95); border: 1px solid var(--ios-blue);
+            padding: 50px; border-radius: 40px; text-align: center;
+            backdrop-filter: blur(20px); width: 90%; max-width: 650px;
+        }
+        .plans-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-top: 35px; }
+        .plan-btn {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            color: #fff; padding: 20px 10px; border-radius: 15px; cursor: pointer; transition: 0.3s;
+        }
+        .plan-btn:hover { background: var(--ios-blue); transform: translateY(-5px); }
+        .plan-btn b { display: block; font-size: 1.2rem; margin-top: 5px; color: var(--ios-blue); }
+        .plan-btn:hover b { color: #fff; }
+
+        /* --- Checkout Modal --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); backdrop-filter: blur(10px);
+            display: none; justify-content: center; align-items: center; z-index: 20000;
+        }
+        .checkout-modal {
+            background: #111; border: 1px solid var(--ios-blue);
+            padding: 30px; border-radius: 30px; width: 90%; max-width: 420px;
+            text-align: center; max-height: 90vh; overflow-y: auto;
+        }
+        .checkout-modal input {
+            width: 100%; padding: 12px; margin: 8px 0;
+            background: #222; border: 1px solid #444; color: white; border-radius: 10px; outline: none;
+        }
+        .order-now-btn {
+            background: var(--ios-blue); color: white; border: none;
+            padding: 15px 30px; border-radius: 15px; font-weight: bold;
+            margin-top: 20px; cursor: pointer; width: 100%; transition: 0.3s;
+        }
+        .clear-cart-btn {
+            background: transparent; color: var(--danger-red); border: 1px solid var(--danger-red);
+            padding: 10px; border-radius: 10px; font-weight: 500; font-size: 0.8rem;
+            margin-top: 10px; cursor: pointer; width: 100%; transition: 0.2s;
+        }
+        .clear-cart-btn:hover { background: var(--danger-red); color: white; }
+
+        /* --- Footer --- */
+        footer {
+            background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px);
+            padding: 40px 5%; border-top: 0.5px solid rgba(255, 255, 255, 0.1);
+            text-align: center; position: relative; z-index: 100;
+        }
+        .footer-socials { display: flex; justify-content: center; gap: 25px; margin-bottom: 20px; }
+        .footer-socials a { color: #fff; text-decoration: none; font-size: 1.2rem; transition: 0.3s; }
+        .footer-socials a:hover { color: var(--ios-blue); transform: translateY(-3px); }
+
+        @media (max-width: 768px) {
+            header { padding: 10px 15px; flex-direction: column; gap: 10px; }
+            .header-left { width: 100%; justify-content: center; gap: 10px; }
+            .search-box { width: 160px; }
+            .hero-view { padding-top: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <h1 class="logo">GOOBERDO</h1>
+        <div class="search-box">
+            <input type="text" id="mainSearch" placeholder="Search..." onkeyup="if(event.key==='Enter')handleSearch()">
+        </div>
+        <div class="basket-trigger" onclick="openCheckout()">
+            🛒<div class="basket-badge" id="cartCount">0</div>
+        </div>
+    </div>
+    <nav class="header-nav">
+        <a href="#">Home</a>
+        <a href="#">Contact</a>
+        <a href="#">Rating</a>
+    </nav>
+</header>
+
+<section class="hero-view">
+    <div class="space"></div>
+    <div id="stars"></div>
+    <div class="earth-anchor"><div class="earth-sphere"></div></div>
+    <div class="slider-wrap">
+        <div class="carousel-3d" id="carousel"></div>
+    </div>
+</section>
+
+<section class="showcase-section" id="showcase"></section>
+
+<div class="modal-overlay" id="modalOverlay">
+    <div class="checkout-modal">
+        <h2 style="color: var(--ios-blue); margin-bottom: 5px;">ORDER SUMMARY</h2>
+        <p style="font-size: 0.8rem; color: #555; margin-bottom: 20px;">Please provide your details</p>
+        
+        <div id="cartSummary" style="margin-bottom: 15px; font-size: 0.9rem; color: #ccc; background: #1a1a1a; padding: 15px; border-radius: 10px; text-align: left;"></div>
+        
+        <input type="text" id="custName" placeholder="Full Name">
+        <input type="email" id="custEmail" placeholder="Email Address">
+        
+        <button class="order-now-btn" onclick="confirmOrder()">PLACE ORDER</button>
+        <button class="clear-cart-btn" onclick="clearCart()">EMPTY BASKET</button>
+        <p style="margin-top: 15px; cursor: pointer; color: #666; font-size: 0.9rem;" onclick="closeCheckout()">Cancel</p>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-socials">
+        <a href="#">Telegram</a>
+        <a href="#">Instagram</a>
+    </div>
+    <div class="footer-copy">Copyright ©️ by GOOBERDO</div>
+    <div class="footer-credits">Designed and Developed by <span style="color:var(--ios-blue)">Lahmiz</span></div>
+</footer>
+
+<script>
+    let cart = [];
+
+    // Starfield
+    const stars = document.getElementById('stars');
+    for (let i = 0; i < 60; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.width = star.style.height = Math.random() * 2 + 'px';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 5 + 's';
+        stars.appendChild(star);
+    }
+
+    const items = [
+        { name: "Netflix", type: "Video", price: 4.99 },
+        { name: "Spotify", type: "Music", price: 3.50 },
+        { name: "Disney+", type: "Video", price: 4.00 },
+        { name: "Xbox Pass", type: "Gaming", price: 9.99 },
+        { name: "HBO Max", type: "Video", price: 5.50 }
+    ];
+
+    const carousel = document.getElementById('carousel');
+    const showcase = document.getElementById('showcase');
+    const isMobile = window.innerWidth < 768;
+    const radius = isMobile ? 180 : 500;
+
+    items.forEach((item, i) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const angle = i * (360 / items.length);
+        card.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+        card.innerHTML = `<h2>${item.name}</h2><p>${item.type}</p><button class="btn-get" onclick="document.getElementById('slide-${i}').scrollIntoView()">Explore</button>`;
+        carousel.appendChild(card);
+
+        const slide = document.createElement('div');
+        slide.className = 'product-slide';
+        slide.id = `slide-${i}`;
+        slide.innerHTML = `
+            <div class="slide-bg-text">${item.name}</div>
+            <div class="presentation-card">
+                <h2 style="font-size:2.5rem; margin:0;">${item.name}</h2>
+                <div class="plans-grid">
+                    <button class="plan-btn" onclick="addToCart('${item.name}', '1 Month', ${item.price})">1 Month <b>$${item.price}</b></button>
+                    <button class="plan-btn" onclick="addToCart('${item.name}', '2 Months', ${(item.price * 1.8).toFixed(2)})">2 Months <b>$${(item.price * 1.8).toFixed(2)}</b></button>
+                    <button class="plan-btn" onclick="addToCart('${item.name}', '3 Months', ${(item.price * 2.5).toFixed(2)})">3 Months <b>$${(item.price * 2.5).toFixed(2)}</b></button>
+                </div>
+            </div>
+        `;
+        showcase.appendChild(slide);
+    });
+
+    function addToCart(name, plan, price) {
+        cart.push({name, plan, price});
+        document.getElementById('cartCount').innerText = cart.length;
+        alert(`${name} - ${plan} added to basket!`);
+    }
+
+    function openCheckout() {
+        if (cart.length === 0) return alert("Basket is empty!");
+        const summary = cart.map(item => `• ${item.name} (${item.plan}) - $${item.price}`).join('<br>');
+        const total = cart.reduce((acc, curr) => acc + parseFloat(curr.price), 0).toFixed(2);
+        document.getElementById('cartSummary').innerHTML = `${summary}<hr style="border:0.5px solid #333; margin:10px 0;"><strong>Total: $${total}</strong>`;
+        document.getElementById('modalOverlay').style.display = 'flex';
+    }
+
+    function clearCart() {
+        cart = [];
+        document.getElementById('cartCount').innerText = "0";
+        closeCheckout();
+    }
+
+    function closeCheckout() { document.getElementById('modalOverlay').style.display = 'none'; }
+
+    function confirmOrder() {
+        const name = document.getElementById('custName').value;
+        const email = document.getElementById('custEmail').value;
+        if (!name || !email) return alert("Please fill in your details.");
+        
+        alert(`Order Received!\n\nThank you ${name}, your request has been sent. We will contact you at ${email} shortly.`);
+        clearCart();
+    }
+
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const bgTexts = document.querySelectorAll('.slide-bg-text');
+        bgTexts.forEach((text, index) => {
+            const speed = 0.4;
+            const slideOffset = (scrolled - (window.innerHeight * (index + 1)));
+            text.style.transform = `translateX(${slideOffset * speed}px)`;
+        });
+    });
+
+    function handleSearch() {
+        const q = document.getElementById('mainSearch').value.toLowerCase();
+        const idx = items.findIndex(item => item.name.toLowerCase().includes(q));
+        if(idx !== -1) document.getElementById(`slide-${idx}`).scrollIntoView();
+    }
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gooberdo | Premium Digital Store</title>
+    <style>
+        :root {
+            --ios-blue: #1a73e8;
+            --bg-dark: #000105;
+            --neon-green: #39ff14;
+            --danger-red: #ff3b30;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+            background-color: var(--bg-dark);
+            color: #fff;
+            overflow-x: hidden; 
+            scroll-behavior: smooth;
+        }
+
+        /* --- Fixed Navigation Bar --- */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 0.5px solid rgba(255, 255, 255, 0.1);
+            z-index: 10000;
+        }
+
+        .header-left { display: flex; align-items: center; gap: 20px; }
+
+        .logo {
+            font-size: 1.8rem; font-weight: 700; letter-spacing: -1px;
+            text-shadow: 0 0 20px rgba(26, 115, 232, 0.5);
+            margin: 0;
+        }
+
+        .search-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 8px 15px;
+            display: flex;
+            border: 0.5px solid rgba(255, 255, 255, 0.2);
+            width: 220px;
+        }
+
+        .search-box input {
+            background: none; border: none; color: white; outline: none; width: 100%; font-size: 14px;
+        }
+
+        .basket-trigger {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.6rem;
+            filter: drop-shadow(0 0 8px var(--neon-green));
+            transition: transform 0.2s;
+            user-select: none;
+            padding: 0 10px;
+        }
+        .basket-trigger:hover { transform: scale(1.1); }
+        .basket-badge {
+            position: absolute; top: -5px; right: 0;
+            background: var(--neon-green); color: black;
+            font-size: 0.7rem; font-weight: bold;
+            width: 20px; height: 20px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 12px var(--neon-green);
+        }
+
+        .header-nav { display: flex; gap: 20px; }
+        .header-nav a { 
+            color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 500; 
+            opacity: 0.8; transition: 0.3s;
+        }
+        .header-nav a:hover { opacity: 1; color: var(--ios-blue); }
+
+        /* --- Celestial Background --- */
+        .hero-view {
+            height: 100vh; position: relative; overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .space {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -3; background: radial-gradient(circle at 50% 100%, #0a1931 0%, #000105 100%);
+        }
+
+        .earth-anchor {
+            position: absolute; bottom: -35vh; left: 50%; transform: translateX(-50%);
+            width: 150vw; height: 150vw; max-width: 1300px; max-height: 1300px;
+            z-index: -1; pointer-events: none;
+        }
+
+        .earth-sphere {
+            width: 100%; height: 100%;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/2/22/Earth_Western_Hemisphere_transparent_background.png');
+            background-size: contain; background-repeat: no-repeat; background-position: center;
+            filter: brightness(1.1) drop-shadow(0 0 50px rgba(26, 115, 232, 0.5));
+            animation: slow-orbit-spin 240s linear infinite;
+        }
+
+        @keyframes slow-orbit-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        #stars { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; }
+        .star { position: absolute; background: #fff; border-radius: 50%; opacity: 0; animation: twinkle 5s infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0; } 50% { opacity: 0.4; } }
+
+        /* --- 3D Carousel --- */
+        .slider-wrap { perspective: 2500px; }
+        .carousel-3d {
+            position: relative; width: 180px; height: 260px;
+            transform-style: preserve-3d; animation: rotate-carousel 50s linear infinite;
+        }
+        @keyframes rotate-carousel { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+
+        .card {
+            position: absolute; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(30px);
+            border: 0.5px solid rgba(255, 255, 255, 0.2); border-radius: 28px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            backface-visibility: hidden; text-align: center; padding: 25px;
+        }
+
+        .btn-get {
+            background: #fff; color: #000; border: none; padding: 10px 20px;
+            border-radius: 20px; font-weight: 700; margin-top: 20px; cursor: pointer;
+        }
+
+        /* --- Isolated Parallax Showcase --- */
+        .showcase-section { background: #000; position: relative; z-index: 10; }
+        .product-slide {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden; border-bottom: 1px solid #111;
+        }
+        .slide-bg-text {
+            position: absolute; font-size: 20vw; font-weight: 900;
+            color: rgba(255,255,255,0.03); z-index: -1; white-space: nowrap;
+            text-transform: uppercase; pointer-events: none;
+        }
+        .presentation-card {
+            background: rgba(15, 15, 20, 0.95); border: 1px solid var(--ios-blue);
+            padding: 50px; border-radius: 40px; text-align: center;
+            backdrop-filter: blur(20px); width: 90%; max-width: 650px;
+        }
+        .plans-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-top: 35px; }
+        .plan-btn {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            color: #fff; padding: 20px 10px; border-radius: 15px; cursor: pointer; transition: 0.3s;
+        }
+        .plan-btn:hover { background: var(--ios-blue); transform: translateY(-5px); }
+        .plan-btn b { display: block; font-size: 1.2rem; margin-top: 5px; color: var(--ios-blue); }
+        .plan-btn:hover b { color: #fff; }
+
+        /* --- Checkout Modal --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); backdrop-filter: blur(10px);
+            display: none; justify-content: center; align-items: center; z-index: 20000;
+        }
+        .checkout-modal {
+            background: #111; border: 1px solid var(--ios-blue);
+            padding: 30px; border-radius: 30px; width: 90%; max-width: 420px;
+            text-align: center; max-height: 90vh; overflow-y: auto;
+        }
+        .checkout-modal input {
+            width: 100%; padding: 12px; margin: 8px 0;
+            background: #222; border: 1px solid #444; color: white; border-radius: 10px; outline: none;
+        }
+        .order-now-btn {
+            background: var(--ios-blue); color: white; border: none;
+            padding: 15px 30px; border-radius: 15px; font-weight: bold;
+            margin-top: 20px; cursor: pointer; width: 100%; transition: 0.3s;
+        }
+        .clear-cart-btn {
+            background: transparent; color: var(--danger-red); border: 1px solid var(--danger-red);
+            padding: 10px; border-radius: 10px; font-weight: 500; font-size: 0.8rem;
+            margin-top: 10px; cursor: pointer; width: 100%; transition: 0.2s;
+        }
+        .clear-cart-btn:hover { background: var(--danger-red); color: white; }
+
+        /* --- Footer --- */
+        footer {
+            background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px);
+            padding: 40px 5%; border-top: 0.5px solid rgba(255, 255, 255, 0.1);
+            text-align: center; position: relative; z-index: 100;
+        }
+        .footer-socials { display: flex; justify-content: center; gap: 25px; margin-bottom: 20px; }
+        .footer-socials a { color: #fff; text-decoration: none; font-size: 1.2rem; transition: 0.3s; }
+        .footer-socials a:hover { color: var(--ios-blue); transform: translateY(-3px); }
+
+        @media (max-width: 768px) {
+            header { padding: 10px 15px; flex-direction: column; gap: 10px; }
+            .header-left { width: 100%; justify-content: center; gap: 10px; }
+            .search-box { width: 160px; }
+            .hero-view { padding-top: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <h1 class="logo">SUBOX</h1>
+        <div class="search-box">
+            <input type="text" id="mainSearch" placeholder="Search..." onkeyup="if(event.key==='Enter')handleSearch()">
+        </div>
+        <div class="basket-trigger" onclick="openCheckout()">
+            🛒<div class="basket-badge" id="cartCount">0</div>
+        </div>
+    </div>
+    <nav class="header-nav">
+        <a href="#">Home</a>
+        <a href="#">Contact</a>
+        <a href="#">Rating</a>
+    </nav>
+</header>
+
+<section class="hero-view">
+    <div class="space"></div>
+    <div id="stars"></div>
+    <div class="earth-anchor"><div class="earth-sphere"></div></div>
+    <div class="slider-wrap">
+        <div class="carousel-3d" id="carousel"></div>
+    </div>
+</section>
+
+<section class="showcase-section" id="showcase"></section>
+
+<div class="modal-overlay" id="modalOverlay">
+    <div class="checkout-modal">
+        <h2 style="color: var(--ios-blue); margin-bottom: 5px;">ORDER SUMMARY</h2>
+        <p style="font-size: 0.8rem; color: #555; margin-bottom: 20px;">Please provide your details</p>
+        
+        <div id="cartSummary" style="margin-bottom: 15px; font-size: 0.9rem; color: #ccc; background: #1a1a1a; padding: 15px; border-radius: 10px; text-align: left;"></div>
+        
+        <input type="text" id="custName" placeholder="Full Name">
+        <input type="email" id="custEmail" placeholder="Email Address">
+        
+        <button class="order-now-btn" onclick="confirmOrder()">PLACE ORDER</button>
+        <button class="clear-cart-btn" onclick="clearCart()">EMPTY BASKET</button>
+        <p style="margin-top: 15px; cursor: pointer; color: #666; font-size: 0.9rem;" onclick="closeCheckout()">Cancel</p>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-socials">
+        <a href="#">Telegram</a>
+        <a href="#">Instagram</a>
+    </div>
+    <div class="footer-copy">Copyright ©️ by GOOBERDO</div>
+    <div class="footer-credits">Designed and Developed by <span style="color:var(--ios-blue)">Lahmiz</span></div>
+</footer>
+
+<script>
+    let cart = [];
+
+    // Starfield
+    const stars = document.getElementById('stars');
+    for (let i = 0; i < 60; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.width = star.style.height = Math.random() * 2 + 'px';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 5 + 's';
+        stars.appendChild(star);
+    }
+
+    const items = [
+        { name: "Netflix", type: "Video", price: 4.99 },
+        { name: "Spotify", type: "Music", price: 3.50 },
+        { name: "Disney+", type: "Video", price: 4.00 },
+        { name: "Xbox Pass", type: "Gaming", price: 9.99 },
+        { name: "HBO Max", type: "Video", price: 5.50 }
+    ];
+
+    const carousel = document.getElementById('carousel');
+    const showcase = document.getElementById('showcase');
+    const isMobile = window.innerWidth < 768;
+    const radius = isMobile ? 180 : 500;
+
+    items.forEach((item, i) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const angle = i * (360 / items.length);
+        card.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+        card.innerHTML = `<h2>${item.name}</h2><p>${item.type}</p><button class="btn-get" onclick="document.getElementById('slide-${i}').scrollIntoView()">Explore</button>`;
+        carousel.appendChild(card);
+
+        const slide = document.createElement('div');
+        slide.className = 'product-slide';
+        slide.id = `slide-${i}`;
+        slide.innerHTML = `
+            <div class="slide-bg-text">${item.name}</div>
+            <div class="presentation-card">
+                <h2 style="font-size:2.5rem; margin:0;">${item.name}</h2>
+                <div class="plans-grid">
+                    <button class="plan-btn" onclick="addToCart('${item.name}', '1 Month', ${item.price})">1 Month <b>$${item.price}</b></button>
+                    <button class="plan-btn" onclick="addToCart('${item.name}', '2 Months', ${(item.price * 1.8).toFixed(2)})">2 Months <b>$${(item.price * 1.8).toFixed(2)}</b></button>
+                    <button class="plan-btn" onclick="addToCart('${item.name}', '3 Months', ${(item.price * 2.5).toFixed(2)})">3 Months <b>$${(item.price * 2.5).toFixed(2)}</b></button>
+                </div>
+            </div>
+        `;
+        showcase.appendChild(slide);
+    });
+
+    function addToCart(name, plan, price) {
+        cart.push({name, plan, price});
+        document.getElementById('cartCount').innerText = cart.length;
+        alert(`${name} - ${plan} added to basket!`);
+    }
+
+    function openCheckout() {
+        if (cart.length === 0) return alert("Basket is empty!");
+        const summary = cart.map(item => `• ${item.name} (${item.plan}) - $${item.price}`).join('<br>');
+        const total = cart.reduce((acc, curr) => acc + parseFloat(curr.price), 0).toFixed(2);
+        document.getElementById('cartSummary').innerHTML = `${summary}<hr style="border:0.5px solid #333; margin:10px 0;"><strong>Total: $${total}</strong>`;
+        document.getElementById('modalOverlay').style.display = 'flex';
+    }
+
+    function clearCart() {
+        cart = [];
+        document.getElementById('cartCount').innerText = "0";
+        closeCheckout();
+    }
+
+    function closeCheckout() { document.getElementById('modalOverlay').style.display = 'none'; }
+
+    function confirmOrder() {
+        const name = document.getElementById('custName').value;
+        const email = document.getElementById('custEmail').value;
+        if (!name || !email) return alert("Please fill in your details.");
+        
+        alert(`Order Received!\n\nThank you ${name}, your request has been sent. We will contact you at ${email} shortly.`);
+        clearCart();
+    }
+
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const bgTexts = document.querySelectorAll('.slide-bg-text');
+        bgTexts.forEach((text, index) => {
+            const speed = 0.4;
+            const slideOffset = (scrolled - (window.innerHeight * (index + 1)));
+            text.style.transform = `translateX(${slideOffset * speed}px)`;
+        });
+    });
+
+    function handleSearch() {
+        const q = document.getElementById('mainSearch').value.toLowerCase();
+        const idx = items.findIndex(item => item.name.toLowerCase().includes(q));
+        if(idx !== -1) document.getElementById(`slide-${idx}`).scrollIntoView();
+    }
+</script>
+
+</body>
+</html>
